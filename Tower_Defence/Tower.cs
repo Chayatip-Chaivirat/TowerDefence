@@ -43,6 +43,11 @@ namespace Tower_Defence
 
         public void DamageBasedOnLevel()
         {
+
+            float scale = (towerType == "Wooden" ? 0.3f : 0.8f);
+
+            this.towerBoundary = new Rectangle((int)towerPos.X,(int)towerPos.Y,(int)(towerTexRec.Width * scale),(int)(towerTexRec.Height * scale)); // Update the boundary of the tower based on its position and scaled texture size
+
             if (towerLevel == 1)
             {
                 if (towerType == "Wooden")
